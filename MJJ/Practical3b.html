@@ -1,0 +1,33 @@
+<!-- 3b Event Deligation -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.1.0.min.js"></script>
+  </head>
+  <body>
+    <h2>Event Delegation using .on()</h2>
+    <ul id="ItemList">
+      <li>ITEM 1</li>
+      <li>ITEM 2</li>
+    </ul>
+
+    <button id="addItem">Add new Item</button>
+
+    <script>
+      $(document).ready(function () {
+        $("#ItemList").on("click", "li", function () {
+          alert("YOU have Clicked " + $(this).text());
+        });
+        $("#addItem").click(function () {
+          let count = $("ItemList li").length + 1;
+
+          $("#ItemList").append("<li> item" + count + "</li>");
+        });
+      });
+    </script>
+  </body>
+</html>

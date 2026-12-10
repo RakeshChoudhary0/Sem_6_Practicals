@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.1.0.min.js"></script>
+    <style>
+      #hoverBox {
+        width: 200px;
+        height: 80px;
+        background: lightblue;
+        padding: 10px;
+        line-height: 80px;
+        text-align: center;
+        margin-bottom: 20px;
+        border: 1px solid #000;
+      }
+      input {
+        padding: 5px;
+        margin: 10px;
+        width: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Handling events in jquery</h2>
+    <button id="click">click me</button>
+    <p id="ClickOutPut"></p>
+
+    <div id="hoverBox">Hover Me</div>
+
+    <input type="text" id="NameInput" placeholder="Focus and Blur Example" />
+    <p id="InputStatus"></p>
+
+    <script>
+      $(document).ready(function () {
+        $("#click").click(function () {
+          $("#ClickOutPut").text("Button was clicked");
+        });
+
+        $("#hoverBox").hover(
+          function () {
+            $(this).css("background-color", "pink");
+          },
+          function () {
+            $(this).css("background-color", "lightblue");
+          },
+        );
+
+        $("#NameInput").focus(function () {
+          $("#InputStatus").text("Input field is focused");
+          $(this).css("border", "2px solid grey");
+        });
+
+        $("#NameInput").blur(function () {
+          $("#InputStatus").text("Input field lost focus");
+          $(this).css("border", "2px solid orange");
+        });
+      });
+    </script>
+  </body>
+</html>

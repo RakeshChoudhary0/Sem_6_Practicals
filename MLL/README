@@ -1,0 +1,4 @@
+python3 -m venv .venv      
+source .venv/bin/activate 
+python3 Vector_Operation.py
+pip3 install pyserial

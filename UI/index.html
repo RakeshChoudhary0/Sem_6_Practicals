@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STRIDESTYLE — Essentials Redefined</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "Helvetica Neue", "Arial", "sans-serif"],
+            },
+            colors: {
+              obsidian: "#0A0A0A",
+              mist: "#F4F4F5",
+            },
+            borderRadius: {
+              none: "0px",
+              DEFAULT: "0px",
+            },
+          },  
+        },
+      };
+    </script>
+
+    <style>
+      /* Strict monochrome & sharp-corner editorial overrides */
+      *,
+      *::before,
+      *::after {
+        border-radius: 0px !important;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: #0a0a0a;
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Custom subtle scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #ffffff;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d4d4d8;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #0a0a0a;
+      }
+
+      /* Product image hover zoom & secondary image crossfade */
+      .product-media {
+        position: relative;
+        overflow: hidden;
+        background-color: #f4f4f5;
+      }
+      .product-media img {
+        transition:
+          transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.45s ease;
+      }
+      .product-card:hover .product-media .img-primary {
+        transform: scale(1.06);
+      }
+      .product-media .img-secondary {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      .product-card:hover .product-media .img-secondary {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+
+      /* Off-canvas Cart Drawer Transitions */
+      .drawer-backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .drawer-backdrop.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .cart-drawer {
+        transform: translateX(100%);
+        transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .cart-drawer.active {
+        transform: translateX(0);
+      }
+
+      /* Search Bar Reveal */
+      .search-panel {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.28s ease;
+      }
+      .search-panel.active {
+        max-height: 84px;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-obsidian selection:bg-obsidian selection:text-white"
+  >
+    <!-- =========================================================
+       1. ANNOUNCEMENT BAR & STICKY HEADER
+  ========================================================== -->
+    <div
+      class="bg-obsidian text-white text-[11px] font-medium tracking-[0.2em] uppercase text-center py-2.5 px-4"
+    >
+      FREE SHIPPING ON ORDERS OVER $75
+    </div>
+
+    <header
+      class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-mist"
+    >
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div class="h-16 sm:h-[72px] grid grid-cols-3 items-center">
+          <!-- Left: Desktop Category Navigation / Mobile Menu Button -->
+          <div class="flex items-center">
+            <button
+              id="mobileMenuBtn"
+              type="button"
+              aria-label="Toggle Menu"
+              class="lg:hidden p-2 -ml-2 text-obsidian hover:opacity-60 transition-opacity"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="square" d="M3 7h18M3 12h18M3 17h18" />
+              </svg>
+            </button>
+
+            <nav
+              class="hidden lg:flex items-center gap-7 text-[11px] font-semibold uppercase tracking-[0.16em]"
+              aria-label="Main navigation"
+            >
+              <button
+                type="button"
+                data-nav-filter="new"
+                class="nav-link hover:opacity-55 transition-opacity py-1 border-b border-transparent"
+              >
+                New Arrivals
+              </button>
+              <button
+                type="button"
+                data-nav-filter="t-shirts"
+                class="nav-link hover:opacity-55 transition-opacity py-1 border-b border-transparent"
+              >
+                T-Shirts
+              </button>
+              <button
+                type="button"
+                data-nav-filter="pants"
+                class="nav-link hover:opacity-55 transition-opacity py-1 border-b border-transparent"
+              >
+                Pants
+              </button>
+            </nav>
+          </div>
+
+          <!-- Center: Brand Wordmark -->
+          <div class="flex justify-center">
+            <a
+              href="#"
+              onclick="resetStoreView(event)"
+              class="text-lg sm:text-xl font-extrabold tracking-[0.26em] uppercase text-obsidian"
+            >
+              STRIDESTYLE
+            </a>
+          </div>
+
+          <!-- Right: Search Toggle & Cart Icon with Live Badge -->
+          <div class="flex items-center justify-end gap-4 sm:gap-6">
+            <button
+              id="searchToggleBtn"
+              type="button"
+              aria-label="Toggle Search"
+              class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian hover:opacity-55 transition-opacity p-1"
+            >
+              <svg
+                class="w-[18px] h-[18px]"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="square" d="M20 20l-3.5-3.5" />
+              </svg>
+              <span class="hidden sm:inline">Search</span>
+            </button>
+
+            <button
+              id="openCartBtn"
+              type="button"
+              aria-label="Open Shopping Bag"
+              class="relative flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-obsidian hover:opacity-55 transition-opacity p-1"
+            >
+              <svg
+                class="w-[19px] h-[19px]"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="square" d="M6 7h12l1 13H5L6 7z" />
+                <path stroke-linecap="square" d="M9 7V5a3 3 0 016 0v2" />
+              </svg>
+              <span class="hidden sm:inline">Bag</span>
+              <span
+                id="cartBadge"
+                class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-obsidian text-white text-[10px] font-bold leading-none"
+              >
+                0
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Dropdown -->
+      <div
+        id="mobileMenu"
+        class="hidden lg:hidden border-t border-mist bg-white px-4 py-4"
+      >
+        <div
+          class="flex flex-col gap-3 text-xs font-semibold uppercase tracking-[0.18em]"
+        >
+          <button
+            type="button"
+            data-nav-filter="new"
+            class="text-left py-2 border-b border-mist"
+          >
+            New Arrivals
+          </button>
+          <button
+            type="button"
+            data-nav-filter="t-shirts"
+            class="text-left py-2 border-b border-mist"
+          >
+            T-Shirts
+          </button>
+          <button type="button" data-nav-filter="pants" class="text-left py-2">
+            Pants
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Search Bar -->
+      <div
+        id="searchPanel"
+        class="search-panel bg-white border-t border-transparent"
+      >
+        <div
+          class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center gap-3"
+        >
+          <svg
+            class="w-4 h-4 text-neutral-500 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="square" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="SEARCH HEAVYWEIGHT TEES, PLEATED TROUSERS, CARGO PANTS..."
+            class="w-full bg-transparent text-xs font-medium tracking-[0.1em] uppercase placeholder:text-neutral-400 focus:outline-none text-obsidian"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500 hover:text-obsidian px-2 py-1"
+          >
+            Clear
+          </button>
+          <button
+            id="closeSearchBtn"
+            type="button"
+            aria-label="Close Search"
+            class="text-obsidian hover:opacity-55 p-1"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+       2. FULL-WIDTH HERO BANNER
+  ========================================================== -->
+    <section
+      class="relative w-full border-b border-mist bg-white overflow-hidden"
+    >
+      <div
+        class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[540px] lg:min-h-[640px]"
+      >
+        <!-- Editorial Copy Column -->
+        <div
+          class="lg:col-span-6 flex flex-col justify-between px-4 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24 order-2 lg:order-1 bg-white"
+        >
+          <div
+            class="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500"
+          >
+            <span>Collection 04</span>
+            <span class="w-6 h-[1px] bg-neutral-300"></span>
+            <span>Drop 2026</span>
+          </div>
+
+          <div class="my-10 lg:my-0">
+            <h1
+              class="text-4xl sm:text-6xl xl:text-[68px] font-extrabold uppercase tracking-[-0.03em] leading-[0.95] text-obsidian"
+            >
+              ESSENTIALS<br />REDEFINED
+            </h1>
+            <p
+              class="mt-6 max-w-md text-sm sm:text-[15px] leading-relaxed text-neutral-600 font-normal"
+            >
+              Architectural silhouettes cut from heavyweight 300GSM organic
+              cotton jersey and Japanese technical twill. Stripped of excess.
+              Built for everyday movement.
+            </p>
+            <div class="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#catalog"
+                class="inline-flex items-center justify-center bg-obsidian text-white text-[11px] font-bold uppercase tracking-[0.2em] px-8 py-4 hover:bg-neutral-800 transition-colors"
+              >
+                SHOP COLLECTION
+              </a>
+              <button
+                type="button"
+                onclick="filterAndScroll('t-shirts')"
+                class="inline-flex items-center justify-center border border-obsidian bg-white text-obsidian text-[11px] font-bold uppercase tracking-[0.2em] px-7 py-4 hover:bg-mist transition-colors"
+              >
+                EXPLORE TEES
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-3 gap-4 pt-8 border-t border-mist text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500"
+          >
+            <div>
+              <span class="block text-obsidian mb-1">300 GSM</span>
+              Heavy Jersey
+            </div>
+            <div>
+              <span class="block text-obsidian mb-1">RELAXED FIT</span>
+              Tailored Drape
+            </div>
+            <div>
+              <span class="block text-obsidian mb-1">MONOCHROME</span>
+              Core Palette
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Visual Column -->
+        <div
+          class="lg:col-span-6 relative min-h-[380px] sm:min-h-[460px] lg:min-h-full bg-mist order-1 lg:order-2 overflow-hidden"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85"
+            alt="StrideStyle Editorial Lookbook"
+            class="w-full h-full object-cover object-center grayscale contrast-110"
+          />
+          <div
+            class="absolute bottom-5 left-5 bg-white/95 backdrop-blur-sm px-4 py-2.5 border border-mist"
+          >
+            <p
+              class="text-[10px] font-bold uppercase tracking-[0.18em] text-obsidian"
+            >
+              Look 01 — Boxy Tee &amp; Wide Pleated Trouser
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       3. INTERACTIVE CATEGORY FILTER & 4-COLUMN PRODUCT GRID
+  ========================================================== -->
+    <main
+      id="catalog"
+      class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-20"
+    >
+      <!-- Section Header & Filter Tabs -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-mist mb-10"
+      >
+        <div>
+          <p
+            class="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-2"
+          >
+            Core Wardrobe
+          </p>
+          <h2
+            id="catalogTitle"
+            class="text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.02em] text-obsidian"
+          >
+            ALL PIECES
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div
+          class="flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="Product Categories"
+        >
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-tab px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] border transition-colors bg-obsidian text-white border-obsidian"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="t-shirts"
+            class="filter-tab px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] border transition-colors bg-white text-obsidian border-mist hover:border-obsidian"
+          >
+            T-Shirts
+          </button>
+          <button
+            type="button"
+            data-filter="pants"
+            class="filter-tab px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] border transition-colors bg-white text-obsidian border-mist hover:border-obsidian"
+          >
+            Pants
+          </button>
+        </div>
+      </div>
+
+      <!-- Item Count & Active Query Status -->
+      <div
+        class="flex items-center justify-between mb-6 text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500"
+      >
+        <span id="resultsMeta">Showing 8 of 8 garments</span>
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          class="hidden underline text-obsidian hover:opacity-60"
+        >
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- 4-Column Responsive Product Grid -->
+      <div
+        id="productGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12"
+      >
+        <!-- Product cards injected via JS -->
+      </div>
+    </main>
+
+    <!-- =========================================================
+       4. MINIMAL 3-COLUMN FOOTER
+  ========================================================== -->
+    <footer class="border-t border-mist bg-white mt-12">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+          <!-- Column 1: Brand Info -->
+          <div>
+            <span
+              class="block text-lg font-extrabold tracking-[0.26em] uppercase text-obsidian mb-4"
+            >
+              STRIDESTYLE
+            </span>
+            <p class="text-xs leading-relaxed text-neutral-600 max-w-xs">
+              Independent minimalist streetwear house crafting precision-cut
+              T-shirts and tailored trousers in strict monochrome palettes.
+              Designed for longevity, form, and quiet confidence.
+            </p>
+          </div>
+
+          <!-- Column 2: Customer Care Links -->
+          <div>
+            <h3
+              class="text-[11px] font-bold uppercase tracking-[0.18em] text-obsidian mb-4"
+            >
+              Customer Care
+            </h3>
+            <ul class="space-y-2.5 text-xs text-neutral-600">
+              <li>
+                <a
+                  href="#catalog"
+                  class="hover:text-obsidian transition-colors uppercase tracking-[0.1em]"
+                  >Shipping &amp; Delivery</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#catalog"
+                  class="hover:text-obsidian transition-colors uppercase tracking-[0.1em]"
+                  >Returns &amp; Exchanges</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#catalog"
+                  class="hover:text-obsidian transition-colors uppercase tracking-[0.1em]"
+                  >Garment Size Guide</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#catalog"
+                  class="hover:text-obsidian transition-colors uppercase tracking-[0.1em]"
+                  >Care Instructions</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#catalog"
+                  class="hover:text-obsidian transition-colors uppercase tracking-[0.1em]"
+                  >Contact Studio</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Newsletter Signup -->
+          <div>
+            <h3
+              class="text-[11px] font-bold uppercase tracking-[0.18em] text-obsidian mb-4"
+            >
+              Newsletter
+            </h3>
+            <p class="text-xs text-neutral-600 mb-4 leading-relaxed">
+              Receive early access to seasonal drops, restocks, and private
+              editorial releases.
+            </p>
+            <form
+              id="newsletterForm"
+              class="flex flex-col sm:flex-row border border-obsidian"
+            >
+              <input
+                id="newsletterEmail"
+                type="email"
+                required
+                placeholder="ENTER YOUR EMAIL"
+                class="flex-1 px-4 py-3 text-[11px] font-medium tracking-[0.12em] uppercase bg-white text-obsidian placeholder:text-neutral-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="bg-obsidian text-white text-[11px] font-bold uppercase tracking-[0.18em] px-6 py-3 hover:bg-neutral-800 transition-colors shrink-0"
+              >
+                Join
+              </button>
+            </form>
+            <p
+              id="newsletterFeedback"
+              class="hidden mt-2.5 text-[11px] font-medium uppercase tracking-[0.12em] text-obsidian"
+            ></p>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div
+          class="mt-14 pt-6 border-t border-mist flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.16em] text-neutral-500"
+        >
+          <p>&copy; 2026 STRIDESTYLE. ALL RIGHTS RESERVED.</p>
+          <div class="flex items-center gap-6">
+            <a href="#" class="hover:text-obsidian transition-colors">Terms</a>
+            <a href="#" class="hover:text-obsidian transition-colors"
+              >Privacy</a
+            >
+            <a href="#" class="hover:text-obsidian transition-colors"
+              >Accessibility</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================================================
+       5. SLIDE-OVER SHOPPING CART DRAWER
+  ========================================================== -->
+    <div
+      id="cartBackdrop"
+      class="drawer-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px]"
+    ></div>
+
+    <aside
+      id="cartDrawer"
+      aria-label="Shopping Bag"
+      class="cart-drawer fixed top-0 right-0 bottom-0 z-50 w-full max-w-[440px] bg-white border-l border-mist flex flex-col"
+    >
+      <!-- Drawer Header -->
+      <div
+        class="px-6 py-5 border-b border-mist flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <h2
+            class="text-xs font-bold uppercase tracking-[0.2em] text-obsidian"
+          >
+            Shopping Bag
+          </h2>
+          <span
+            id="drawerCountLabel"
+            class="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500"
+            >(0)</span
+          >
+        </div>
+        <button
+          id="closeCartBtn"
+          type="button"
+          aria-label="Close Cart"
+          class="p-1.5 text-obsidian hover:opacity-55 transition-opacity"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Indicator -->
+      <div class="px-6 py-3.5 bg-mist border-b border-mist">
+        <p
+          id="shippingStatusText"
+          class="text-[10px] font-semibold uppercase tracking-[0.14em] text-obsidian mb-2"
+        >
+          Add $75.00 more for complimentary shipping
+        </p>
+        <div class="w-full h-[2px] bg-neutral-300">
+          <div
+            id="shippingBar"
+            class="h-full bg-obsidian transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Cart Line Items -->
+      <div
+        id="cartItemsContainer"
+        class="flex-1 overflow-y-auto px-6 py-6 space-y-6"
+      >
+        <!-- Items injected dynamically via JS -->
+      </div>
+
+      <!-- Drawer Footer: Subtotal & Checkout -->
+      <div class="px-6 py-6 border-t border-mist bg-white">
+        <div class="flex items-center justify-between mb-2">
+          <span
+            class="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500"
+            >Subtotal</span
+          >
+          <span
+            id="cartSubtotal"
+            class="text-base font-bold tracking-tight text-obsidian"
+            >$0.00</span
+          >
+        </div>
+        <p
+          class="text-[10px] uppercase tracking-[0.12em] text-neutral-500 mb-5"
+        >
+          Taxes and shipping calculated at checkout.
+        </p>
+        <button
+          id="checkoutBtn"
+          type="button"
+          class="w-full bg-obsidian text-white text-[11px] font-bold uppercase tracking-[0.22em] py-4 hover:bg-neutral-800 transition-colors disabled:opacity-35 disabled:cursor-not-allowed"
+        >
+          Checkout
+        </button>
+        <div
+          id="checkoutConfirmation"
+          class="hidden mt-4 p-3.5 bg-mist border border-obsidian text-[11px] font-medium uppercase tracking-[0.12em] text-obsidian text-center"
+        >
+          Order Confirmed — Thank you for shopping StrideStyle.
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================================================
+       APPLICATION SCRIPT (VANILLA JS)
+  ========================================================== -->
+    <script>
+      /**
+       * StrideStyle Product Catalog (8 Core Pieces: 4 T-Shirts, 4 Pants)
+       * Each product includes primary/hover editorial imagery and available sizes.
+       */
+      const PRODUCTS = [
+        // --- T-SHIRTS (4) ---
+        {
+          id: "ts-01",
+          name: "300GSM Boxy Heavy Tee — Optic White",
+          category: "t-shirts",
+          isNew: true,
+          price: 58,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=900&q=85",
+          tag: "New Arrival",
+        },
+        {
+          id: "ts-02",
+          name: "Architectural Drop-Shoulder Tee — Jet Black",
+          category: "t-shirts",
+          isNew: true,
+          price: 62,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=85",
+          tag: "Core",
+        },
+        {
+          id: "ts-03",
+          name: "Mock Neck Minimalist Jersey — Charcoal",
+          category: "t-shirts",
+          isNew: false,
+          price: 68,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=900&q=85",
+          tag: "Editorial",
+        },
+        {
+          id: "ts-04",
+          name: "Washed Studio Oversized Tee — Ash Grey",
+          category: "t-shirts",
+          isNew: false,
+          price: 64,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+          tag: "Bestseller",
+        },
+
+        // --- PANTS (4) ---
+        {
+          id: "pt-01",
+          name: "Wide-Leg Pleated Wool Trouser — Obsidian",
+          category: "pants",
+          isNew: true,
+          price: 148,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85",
+          tag: "New Arrival",
+        },
+        {
+          id: "pt-02",
+          name: "Technical Nylon Cargo Pant — Matte Black",
+          category: "pants",
+          isNew: true,
+          price: 135,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85",
+          tag: "Technical",
+        },
+        {
+          id: "pt-03",
+          name: "Tailored Relaxed Chino — Slate Stone",
+          category: "pants",
+          isNew: false,
+          price: 118,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
+          tag: "Core",
+        },
+        {
+          id: "pt-04",
+          name: "Straight-Cut Selvedge Denim — Raw Indigo",
+          category: "pants",
+          isNew: false,
+          price: 160,
+          sizes: ["S", "M", "L", "XL"],
+          image:
+            "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
+          hoverImage:
+            "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=900&q=85",
+          tag: "Atelier",
+        },
+      ];
+
+      /**
+       * Application State
+       */
+      const state = {
+        activeFilter: "all", // 'all' | 't-shirts' | 'pants' | 'new'
+        searchQuery: "",
+        selectedSizes: {}, // Tracks selected size pill per product card, defaults to 'M'
+        cart: [], // Array of { productId, size, quantity }
+      };
+
+      // Initialize default size 'M' for each product
+      PRODUCTS.forEach((product) => {
+        state.selectedSizes[product.id] = "M";
+      });
+
+      /**
+       * DOM References
+       */
+      const productGrid = document.getElementById("productGrid");
+      const catalogTitle = document.getElementById("catalogTitle");
+      const resultsMeta = document.getElementById("resultsMeta");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const filterTabs = document.querySelectorAll(".filter-tab");
+      const navFilterBtns = document.querySelectorAll("[data-nav-filter]");
+
+      const searchToggleBtn = document.getElementById("searchToggleBtn");
+      const searchPanel = document.getElementById("searchPanel");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const closeSearchBtn = document.getElementById("closeSearchBtn");
+
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      const cartBadge = document.getElementById("cartBadge");
+      const drawerCountLabel = document.getElementById("drawerCountLabel");
+      const openCartBtn = document.getElementById("openCartBtn");
+      const closeCartBtn = document.getElementById("closeCartBtn");
+      const cartBackdrop = document.getElementById("cartBackdrop");
+      const cartDrawer = document.getElementById("cartDrawer");
+      const cartItemsContainer = document.getElementById("cartItemsContainer");
+      const cartSubtotal = document.getElementById("cartSubtotal");
+      const shippingStatusText = document.getElementById("shippingStatusText");
+      const shippingBar = document.getElementById("shippingBar");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      const checkoutConfirmation = document.getElementById(
+        "checkoutConfirmation",
+      );
+
+      const newsletterForm = document.getElementById("newsletterForm");
+      const newsletterEmail = document.getElementById("newsletterEmail");
+      const newsletterFeedback = document.getElementById("newsletterFeedback");
+
+      /**
+       * Format currency helper
+       */
+      function formatPrice(amount) {
+        return `$${amount.toFixed(2)}`;
+      }
+
+      /**
+       * Filter & Render Products
+       */
+      function getFilteredProducts() {
+        return PRODUCTS.filter((product) => {
+          const matchesCategory =
+            state.activeFilter === "all" ||
+            (state.activeFilter === "new" && product.isNew) ||
+            product.category === state.activeFilter;
+
+          const query = state.searchQuery.trim().toLowerCase();
+          const matchesSearch =
+            !query ||
+            product.name.toLowerCase().includes(query) ||
+            product.category.toLowerCase().includes(query) ||
+            product.tag.toLowerCase().includes(query);
+
+          return matchesCategory && matchesSearch;
+        });
+      }
+
+      function updateHeadingAndTabs() {
+        const titles = {
+          all: "ALL PIECES",
+          "t-shirts": "T-SHIRTS",
+          pants: "PANTS & TROUSERS",
+          new: "NEW ARRIVALS",
+        };
+        catalogTitle.textContent = titles[state.activeFilter] || "ALL PIECES";
+
+        filterTabs.forEach((tab) => {
+          const isActive = tab.dataset.filter === state.activeFilter;
+          tab.classList.toggle("bg-obsidian", isActive);
+          tab.classList.toggle("text-white", isActive);
+          tab.classList.toggle("border-obsidian", isActive);
+          tab.classList.toggle("bg-white", !isActive);
+          tab.classList.toggle("text-obsidian", !isActive);
+          tab.classList.toggle("border-mist", !isActive);
+        });
+
+        const showReset =
+          state.activeFilter !== "all" || state.searchQuery.trim() !== "";
+        resetFiltersBtn.classList.toggle("hidden", !showReset);
+      }
+
+      function renderProducts() {
+        const filtered = getFilteredProducts();
+        updateHeadingAndTabs();
+
+        resultsMeta.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} garments`;
+
+        if (filtered.length === 0) {
+          productGrid.innerHTML = `
+          <div class="col-span-full py-20 text-center border border-mist bg-mist/40 px-6">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-obsidian mb-2">
+              No matching garments found
+            </p>
+            <p class="text-xs text-neutral-500 mb-6">
+              Try clearing your search term or switching categories.
+            </p>
+            <button
+              type="button"
+              onclick="resetStoreView()"
+              class="bg-obsidian text-white text-[11px] font-bold uppercase tracking-[0.18em] px-6 py-3 hover:bg-neutral-800 transition-colors"
+            >
+              View All Products
+            </button>
+          </div>
+        `;
+          return;
+        }
+
+        productGrid.innerHTML = filtered
+          .map((product) => {
+            const activeSize = state.selectedSizes[product.id] || "M";
+            const sizePills = product.sizes
+              .map((size) => {
+                const selected = size === activeSize;
+                return `
+                <button
+                  type="button"
+                  onclick="selectProductSize('${product.id}', '${size}')"
+                  aria-label="Select size ${size} for ${product.name}"
+                  class="w-8 h-7 text-[10px] font-bold uppercase tracking-wider border transition-colors ${
+                    selected
+                      ? "bg-obsidian text-white border-obsidian"
+                      : "bg-white text-obsidian border-mist hover:border-obsidian"
+                  }"
+                >
+                  ${size}
+                </button>
+              `;
+              })
+              .join("");
+
+            return `
+            <article class="product-card group flex flex-col">
+              <!-- Aspect 3/4 Editorial Image Container -->
+              <div class="product-media aspect-[3/4] w-full mb-4">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  class="img-primary w-full h-full object-cover object-center grayscale contrast-105"
+                />
+                <img
+                  src="${product.hoverImage}"
+                  alt="${product.name} alternate view"
+                  loading="lazy"
+                  class="img-secondary w-full h-full object-cover object-center grayscale contrast-105"
+                />
+                <span class="absolute top-3 left-3 bg-white/95 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-obsidian border border-mist">
+                  ${product.tag}
+                </span>
+              </div>
+
+              <!-- Product Metadata -->
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <h3 class="text-xs font-semibold uppercase tracking-[0.08em] leading-snug text-obsidian">
+                  ${product.name}
+                </h3>
+                <span class="text-xs font-bold tracking-tight text-obsidian shrink-0">
+                  $${product.price}
+                </span>
+              </div>
+
+              <!-- Size Selector Pills -->
+              <div class="flex items-center gap-1.5 mb-3.5" role="group" aria-label="Available sizes">
+                ${sizePills}
+              </div>
+
+              <!-- Quick Add to Cart Button -->
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="mt-auto w-full bg-obsidian text-white text-[10px] font-bold uppercase tracking-[0.2em] py-3 hover:bg-neutral-800 transition-colors"
+              >
+                Add to Cart — ${activeSize}
+              </button>
+            </article>
+          `;
+          })
+          .join("");
+      }
+
+      /**
+       * Select size on a product card
+       */
+      function selectProductSize(productId, size) {
+        state.selectedSizes[productId] = size;
+        renderProducts();
+      }
+
+      /**
+       * Cart Management
+       */
+      function addToCart(productId) {
+        const size = state.selectedSizes[productId] || "M";
+        const existingItem = state.cart.find(
+          (item) => item.productId === productId && item.size === size,
+        );
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          state.cart.push({ productId, size, quantity: 1 });
+        }
+
+        checkoutConfirmation.classList.add("hidden");
+        renderCart();
+        openCartDrawer();
+      }
+
+      function updateCartItemQuantity(index, delta) {
+        const item = state.cart[index];
+        if (!item) return;
+
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          state.cart.splice(index, 1);
+        }
+        renderCart();
+      }
+
+      function updateCartItemSize(index, newSize) {
+        const item = state.cart[index];
+        if (!item || item.size === newSize) return;
+
+        // Merge quantities if another line item already has the same product + target size
+        const duplicateIndex = state.cart.findIndex(
+          (other, idx) =>
+            idx !== index &&
+            other.productId === item.productId &&
+            other.size === newSize,
+        );
+
+        if (duplicateIndex > -1) {
+          state.cart[duplicateIndex].quantity += item.quantity;
+          state.cart.splice(index, 1);
+        } else {
+          item.size = newSize;
+        }
+        renderCart();
+      }
+
+      function removeCartItem(index) {
+        state.cart.splice(index, 1);
+        renderCart();
+      }
+
+      function renderCart() {
+        const totalItems = state.cart.reduce(
+          (sum, item) => sum + item.quantity,
+          0,
+        );
+        cartBadge.textContent = totalItems;
+        drawerCountLabel.textContent = `(${totalItems})`;
+
+        let subtotal = 0;
+
+        if (state.cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-obsidian mb-2">
+              Your bag is empty
+            </p>
+            <p class="text-xs text-neutral-500 max-w-[240px] mb-6 leading-relaxed">
+              Explore our heavyweight tees and tailored pants to start your wardrobe.
+            </p>
+            <button
+              type="button"
+              onclick="closeCartDrawer()"
+              class="border border-obsidian bg-white text-obsidian text-[10px] font-bold uppercase tracking-[0.2em] px-6 py-3 hover:bg-obsidian hover:text-white transition-colors"
+            >
+              Continue Shopping
+            </button>
+          </div>
+        `;
+          checkoutBtn.disabled = true;
+        } else {
+          checkoutBtn.disabled = false;
+          cartItemsContainer.innerHTML = state.cart
+            .map((item, index) => {
+              const product = PRODUCTS.find((p) => p.id === item.productId);
+              if (!product) return "";
+              const lineTotal = product.price * item.quantity;
+              subtotal += lineTotal;
+
+              const sizeOptions = product.sizes
+                .map(
+                  (sz) =>
+                    `<option value="${sz}" ${sz === item.size ? "selected" : ""}>${sz}</option>`,
+                )
+                .join("");
+
+              return `
+              <div class="flex gap-4 pb-6 border-b border-mist">
+                <div class="w-20 aspect-[3/4] bg-mist shrink-0 overflow-hidden">
+                  <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    class="w-full h-full object-cover grayscale"
+                  />
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="text-[11px] font-bold uppercase tracking-[0.08em] leading-snug text-obsidian">
+                        ${product.name}
+                      </h3>
+                      <button
+                        type="button"
+                        onclick="removeCartItem(${index})"
+                        aria-label="Remove item"
+                        class="text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-400 hover:text-obsidian shrink-0"
+                      >
+                        Remove
+                      </button>
+                    </div>
+
+                    <div class="mt-2 flex items-center gap-2">
+                      <label for="cart-size-${index}" class="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                        Size:
+                      </label>
+                      <select
+                        id="cart-size-${index}"
+                        onchange="updateCartItemSize(${index}, this.value)"
+                        class="text-[10px] font-bold uppercase tracking-wider border border-mist bg-white px-2 py-0.5 focus:outline-none focus:border-obsidian cursor-pointer"
+                      >
+                        ${sizeOptions}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 flex items-center justify-between">
+                    <div class="inline-flex items-center border border-mist">
+                      <button
+                        type="button"
+                        onclick="updateCartItemQuantity(${index}, -1)"
+                        aria-label="Decrease quantity"
+                        class="w-7 h-7 flex items-center justify-center text-xs font-medium text-obsidian hover:bg-mist transition-colors"
+                      >
+                        &minus;
+                      </button>
+                      <span class="w-8 text-center text-[11px] font-bold text-obsidian">
+                        ${item.quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onclick="updateCartItemQuantity(${index}, 1)"
+                        aria-label="Increase quantity"
+                        class="w-7 h-7 flex items-center justify-center text-xs font-medium text-obsidian hover:bg-mist transition-colors"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <span class="text-xs font-bold text-obsidian">
+                      ${formatPrice(lineTotal)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            `;
+            })
+            .join("");
+        }
+
+        cartSubtotal.textContent = formatPrice(subtotal);
+
+        // Update Free Shipping ($75 threshold) bar
+        const freeShippingThreshold = 75;
+        if (subtotal === 0) {
+          shippingStatusText.textContent =
+            "Add $75.00 more for complimentary shipping";
+          shippingBar.style.width = "0%";
+        } else if (subtotal >= freeShippingThreshold) {
+          shippingStatusText.textContent = "Complimentary shipping unlocked";
+          shippingBar.style.width = "100%";
+        } else {
+          const remaining = freeShippingThreshold - subtotal;
+          const pct = Math.min(100, (subtotal / freeShippingThreshold) * 100);
+          shippingStatusText.textContent = `Add ${formatPrice(remaining)} more for complimentary shipping`;
+          shippingBar.style.width = `${pct}%`;
+        }
+      }
+
+      /**
+       * Drawer Controls
+       */
+      function openCartDrawer() {
+        cartBackdrop.classList.add("active");
+        cartDrawer.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCartDrawer() {
+        cartBackdrop.classList.remove("active");
+        cartDrawer.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      /**
+       * Navigation & Search Controls
+       */
+      function filterAndScroll(category) {
+        state.activeFilter = category;
+        renderProducts();
+        document
+          .getElementById("catalog")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function resetStoreView(event) {
+        if (event) event.preventDefault();
+        state.activeFilter = "all";
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function toggleSearchPanel(forceState) {
+        const shouldOpen =
+          typeof forceState === "boolean"
+            ? forceState
+            : !searchPanel.classList.contains("active");
+
+        searchPanel.classList.toggle("active", shouldOpen);
+        searchPanel.classList.toggle("border-mist", shouldOpen);
+        searchPanel.classList.toggle("border-transparent", !shouldOpen);
+
+        if (shouldOpen) {
+          setTimeout(() => searchInput.focus(), 120);
+        }
+      }
+
+      /**
+       * Event Listeners
+       */
+      filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.activeFilter = tab.dataset.filter;
+          renderProducts();
+        });
+      });
+
+      navFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          filterAndScroll(btn.dataset.navFilter);
+        });
+      });
+
+      resetFiltersBtn.addEventListener("click", () => {
+        state.activeFilter = "all";
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderProducts();
+      });
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      searchToggleBtn.addEventListener("click", () => toggleSearchPanel());
+      closeSearchBtn.addEventListener("click", () => toggleSearchPanel(false));
+
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle(
+          "hidden",
+          state.searchQuery.trim() === "",
+        );
+        renderProducts();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        searchInput.focus();
+        renderProducts();
+      });
+
+      openCartBtn.addEventListener("click", openCartDrawer);
+      closeCartBtn.addEventListener("click", closeCartDrawer);
+      cartBackdrop.addEventListener("click", closeCartDrawer);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeCartDrawer();
+          toggleSearchPanel(false);
+        }
+      });
+
+      checkoutBtn.addEventListener("click", () => {
+        if (state.cart.length === 0) return;
+        state.cart = [];
+        renderCart();
+        checkoutConfirmation.classList.remove("hidden");
+      });
+
+      newsletterForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!newsletterEmail.value.trim()) return;
+        newsletterFeedback.textContent = `Subscribed: ${newsletterEmail.value.trim()}`;
+        newsletterFeedback.classList.remove("hidden");
+        newsletterEmail.value = "";
+      });
+
+      // Initial Render
+      renderProducts();
+      renderCart();
+    </script>
+  </body>
+</html>

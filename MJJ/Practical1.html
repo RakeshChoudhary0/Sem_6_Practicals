@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-4.1.0.min.js"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+        background-color: rgb(79, 52, 59);
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .box {
+        height: 30vh;
+        width: 50vw;
+        background-color: rgba(11, 34, 63, 0.541);
+        border: 1px solid rgb(5, 29, 80);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box"></div>
+    <button id="button">Change Color</button>
+  </body>
+  <script>
+    $(document).ready(function () {
+      $("#button").click(function () {
+        $(".box").css("backgroundColor", "black");
+      });
+    });
+  </script>
+</html>
