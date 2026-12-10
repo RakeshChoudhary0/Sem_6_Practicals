@@ -34,5 +34,5 @@ def is_Orthonormal():
     print("\n Conclusion : The set is Orthonormal")
 
 
-if __name__ == "__main__":
-    is_Orthonormal()
+
+is_Orthonormal()

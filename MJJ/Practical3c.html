@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>jQuery Boxes &amp; Form Difference</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      #outer-box {
+        padding: 24px;
+        border: 3px solid #222222;
+        background-color: #e9ecef;
+        margin-bottom: 20px;
+      }
+      #inner-box {
+        padding: 18px;
+        border: 3px dashed #2e8b57;
+        background-color: #d8f3dc;
+      }
+      #my-form {
+        padding: 18px;
+        border: 2px solid #0066cc;
+        border-radius: 8px;
+        background-color: #f0f7ff;
+        max-width: 360px;
+      }
+      #my-form div {
+        margin-bottom: 12px;
+      }
+      #msg {
+        margin-top: 16px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="outer-box">
+      <p>Outer Box (click me)</p>
+
+      <div id="inner-box">
+        <p>Inner Box (stops propagation)</p>
+      </div>
+    </div>
+
+    <form id="my-form">
+      <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" />
+      </div>
+
+      <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" />
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="msg"></p>
+
+    <script>
+      $(document).ready(function () {
+        $("#outer-box").click(function () {
+          $("#msg").text("Outer box clicked.");
+        });
+
+        $("#inner-box").click(function (event) {
+          event.stopPropagation();
+          $("#msg").text("Inner box clicked (propagation stopped).");
+        });
+
+        $("#username").focus(function () {
+          $(this).css("background-color", "#fff3cd");
+          $("#msg").text("Username focused.");
+        });
+
+        $("#username").blur(function () {
+          $(this).css("background-color", "#ffffff");
+          $("#msg").text("Username blurred.");
+        });
+
+        $("#my-form").submit(function (event) {
+          event.preventDefault();
+
+          const nameVal = $("#name").val().trim();
+          const userVal = $("#username").val().trim();
+
+          if (nameVal === "") {
+            $("#msg").text("Name is required.");
+          } else {
+            $("#msg").text(
+              "Submitted! Name: " + nameVal + ", Username: " + userVal,
+            );
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
