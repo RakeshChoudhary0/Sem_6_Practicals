@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jQuery Animation</title>
+    <script src="jquery-4.1.0.min.js"></script>
+    <style>
+      #box {
+        width: 250px;
+        height: 120px;
+        background: #4caf50;
+        margin-top: 20px;
+        display: none;
+        text-align: center;
+        color: #ffffff;
+        font-size: 24px;
+        padding-top: 40px;
+        box-sizing: border-box;
+      }
+
+      button {
+        margin: 5px;
+        padding: 10px 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>jQuery Animation and Effects Demo</h2>
+
+    <button id="fadeInBtn">Fade In</button>
+    <button id="fadeOutBtn">Fade Out</button>
+    <button id="fadeToggleBtn">Fade Toggle</button>
+    <button id="slideUpBtn">Slide Up</button>
+    <button id="slideDownBtn">Slide Down</button>
+    <button id="slideToggleBtn">Slide Toggle</button>
+
+    <div id="box">Box</div>
+
+    <script>
+      $(document).ready(function () {
+        // Fade effects
+        $("#fadeInBtn").click(function () {
+          $("#box").fadeIn(1000);
+        });
+
+        $("#fadeOutBtn").click(function () {
+          $("#box").fadeOut(1000);
+        });
+
+        $("#fadeToggleBtn").click(function () {
+          $("#box").fadeToggle(1000);
+        });
+
+        // Slide effects
+        $("#slideUpBtn").click(function () {
+          $("#box").slideUp(1000);
+        });
+
+        $("#slideDownBtn").click(function () {
+          $("#box").slideDown(1000);
+        });
+
+        $("#slideToggleBtn").click(function () {
+          $("#box").slideToggle(1000);
+        });
+      });
+    </script>
+  </body>
+</html>
